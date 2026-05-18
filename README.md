@@ -44,13 +44,16 @@ If you are interested in creating your own diagrams you can read on for a few sh
 
 ## Lessons
 
-1. [Main demo](lessons/01-main-demo.md)
+1. [Setup](lessons/00-setup.md)
+   Links to the official LikeC4 editor and Docker docs, including the VS Code extension.
+
+2. [Main demo](lessons/01-main-demo.md)
    Build up a LikeC4 model from a simple context diagram through containers, relationships, views, and styling.
 
-2. [Data flows](lessons/02-dataflows.md)
+3. [Data flows](lessons/02-dataflows.md)
    Show how a dynamic view can explain request and response paths more clearly than a static architecture diagram alone.
 
-3. [Deployment diagrams](lessons/03-deployment-diagrams.md)
+4. [Deployment diagrams](lessons/03-deployment-diagrams.md)
    Introduce creating a deployment diagram, reusing the existing models and adding hardware details.
 
 ## Audience

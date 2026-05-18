@@ -32,7 +32,7 @@ Even when the diagrams are made and maintained, they are not engaging for non-te
 
 ### LikeC4
 
-[LikeC4](likec4.dev "LikeC4") solves these problems by providing a code based approach to creating C4 diagrams.
+[LikeC4](https://likec4.dev "LikeC4") solves these problems by providing a code based approach to creating C4 diagrams.
 
 LikeC4 allows you to create C4 diagrams using a simple DSL (Domain Specific Language) allowing the diagram to live alongside the codebase and be version controlled.
 

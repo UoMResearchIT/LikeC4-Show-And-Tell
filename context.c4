@@ -9,4 +9,7 @@ model {
   user = person 'Sir User'
   spuc = context 'SPUC' 'Space Purple Unicorn Counter'
   auth = context 'Authentication' 'Enterprise authentication layer'
+
+  user -> auth
+  auth -> spuc
 }

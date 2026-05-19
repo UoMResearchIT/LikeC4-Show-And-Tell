@@ -68,7 +68,7 @@ Let's add a user and two top-level systems to the model.
 + model {
 +   user = person 'Sir User'
 +   spuc = context 'SPUC' 'Space Purple Unicorn Counter'
-+   auth = context 'Authentication' 'Enterprises authentication layer'
++   auth = context 'Authentication' 'Enterprise authentication layer'
 + }
 ```
 

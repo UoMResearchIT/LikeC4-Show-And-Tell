@@ -2,7 +2,13 @@
 
 ## Overview
 
-This lesson introduces LikeC4 through a worked example that starts with a high-level context and gradually adds more structure.
+This lesson is a walkthrough that creates a LikeC4 diagram from the ground up.
+
+## Scenario 
+
+The stack we will draw is a typical web application, sat on a private, internal virtual machine.
+
+It is accessed by users through an enterprise authentication stack which sits on a centrally managed server.
 
 ## Learning Objectives
 
@@ -13,30 +19,20 @@ This lesson introduces LikeC4 through a worked example that starts with a high-l
 
 ## Prerequisites
 
-- Familiarity with software systems and basic architecture diagrams
-- A LikeC4 environment ready to run the demo
-
-## Lesson Outline
-
-1. Create the first `context.c4` file
-2. Define the specification
-3. Add the first model elements
-4. Add labelled relationships
-5. Extend the model in `auth.c4`
-6. Add explicit views
-7. Connect to real containers rather than top-level systems
-8. Extend the `spuc` model
-9. Add simple styling and icons
+- A LikeC4 environment ready to run the demo 
 
 ## Lesson
 
-This lesson is written as a sequence of small changes. Each step shows the change to make, rather than repeating the full file every time.
+This lesson is written as a sequence of small changes. 
+Each step shows the change to make, rather than repeating the full file every time. 
+Steps tagged as `Important` are non-code changes that you should make (e.g. creating a file).
 
-You should view the diagram after each step to see how the changes affect the visualisation. You can also explore the diagram in the viewer to see how the relationships and views work.
+You should view the diagram after each step to see how the changes affect the visualisation. 
+You can also explore the diagram in the viewer to see how the relationships and views work.
 
 ## Step 1: Create `context.c4`
 
-Create a new file called `context.c4`.
+![Important] Create a new file called `context.c4`.
 
 This will become the top-level model for the demo.
 
@@ -97,7 +93,9 @@ This makes the diagram more useful to readers who do not already know the system
 
 Let's start to flesh out some of the systems, focusing on the `auth` stack first.
 
-We could continue in one file, but this gets messy quickly. Create a second file called `auth.c4` and extend the `auth` element there.
+We could continue in one file, but this gets messy quickly. 
+
+![Important] Create a second file called `auth.c4` and extend the `auth` element there.
 
 ```diff
 + model {
@@ -107,11 +105,13 @@ We could continue in one file, but this gets messy quickly. Create a second file
 + }
 ```
 
-If nothing appears to change yet, that is expected. So far, you have extended the model, but you have not created a view that shows the new nested elements.
+You will notice that nothing has changed yet, this is because we have not yet created a view.
 
 ## Step 7: Add a View for `auth`
 
-The first diagram we viewed is an automatically created default view that shows all top-level elements. Now we need to start creating explicit views to show the nested structure.
+The first diagram we viewed is an automatically created default view that shows all top-level elements. 
+
+Now we need to start creating explicit views to show the nested structure.
 
 Add an explicit view so the nested `auth` containers can be explored.
 
@@ -147,7 +147,8 @@ Add relationships inside the `auth` model.
 + ldap -> user_db 'Query user database'
 ```
 
-This is enough for an architecture diagram. There is no need to add every return path here, because we are still modelling structure rather than a full interaction flow.
+This is enough for an architecture diagram. 
+There is no need to add every return path here, because we are still modelling structure rather than a full interaction flow.
 
 ## Step 10: Point Relationships at the Real Container
 
@@ -165,6 +166,8 @@ This makes the diagram more precise and also improves navigation between views.
 ## Step 11: Extend `spuc` in Its Own File
 
 Repeat the same pattern for the `spuc` context by extending it with containers and a view.
+
+![Important] Create a file `spuc.c4`
 
 ```diff
 + model {
@@ -214,7 +217,9 @@ Return to `context.c4` and make the top-level element types easier to read visua
 + element.container { style { color green } }
 ```
 
-The exact colours can be changed later. For now, the goal is just to show that styling can be applied centrally.
+The exact colours can be changed later. 
+
+For now, the goal is just to show that styling can be applied centrally and helps users to navigate the diagram.
 
 ## Step 14: Add an Icon and Storage Shape in `auth.c4`
 

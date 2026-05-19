@@ -32,7 +32,8 @@ You can also explore the diagram in the viewer to see how the relationships and 
 
 ## Step 1: Create `context.c4`
 
-![Important] Create a new file called `context.c4`.
+> [!IMPORTANT]
+> Create a new file called `context.c4`.
 
 This will become the top-level model for the demo.
 
@@ -41,6 +42,7 @@ This will become the top-level model for the demo.
 Start by defining the types of elements we want to use.
 
 ```diff
+# context.c4
 + specification {
 +   element person
 +   element context
@@ -49,29 +51,42 @@ Start by defining the types of elements we want to use.
 + }
 ```
 
-This defines the vocabulary for the rest of the lesson.
+This defines the vocabulary for the rest of our diagram.
 
 ## Step 3: Add the First Model Elements
 
-Add a user and two top-level contexts to the model.
+Now we can start making our diagram! 
+
+Let's add a user and two top-level systems to the model.
 
 ```diff
+# context.c4
+   element container
+   element component
+ }
++
 + model {
 +   user = person 'Sir User'
 +   spuc = context 'SPUC' 'Space Purple Unicorn Counter'
-+   auth = context 'Authentication' 'Our enterprise\'s authentication layer'
++   auth = context 'Authentication' 'Enterprises authentication layer'
 + }
 ```
 
-At this point the diagram contains boxes, but there is no information about how they relate to one another.
+Great! Now we have some boxes, but there is no information about how they relate to one another...
 
 ## Step 4: Add the First Relationships
 
-Add simple links between the user, authentication system, and main application.
+Let's add some links between the user, authentication system, and main application.
 
 ```diff
+# context.c4
+  user = person 'Sir User'
+  spuc = context 'SPUC' 'Space Purple Unicorn Counter'
+  auth = context 'Authentication' 'Our enterprise\'s authentication layer'
++
 + user -> auth
 + auth -> spuc
+}
 ```
 
 This connects the model, but the relationships are still fairly vague.
@@ -81,10 +96,15 @@ This connects the model, but the relationships are still fairly vague.
 Replace the plain links with more descriptive relationships.
 
 ```diff
+# context.c4
+  spuc = context 'SPUC' 'Space Purple Unicorn Counter'
+  auth = context 'Authentication' 'Our enterprise\'s authentication layer'
+
 - user -> auth
 - auth -> spuc
 + user -> auth 'Requests web UI'
 + auth -> spuc 'Forwards web UI request'
+}
 ```
 
 This makes the diagram more useful to readers who do not already know the system.
@@ -98,6 +118,7 @@ We could continue in one file, but this gets messy quickly.
 ![Important] Create a second file called `auth.c4` and extend the `auth` element there.
 
 ```diff
+# auth.c4
 + model {
 +   extend auth {
 +     proxy = container 'Nginx' 'Reverse Proxy'
@@ -116,6 +137,10 @@ Now we need to start creating explicit views to show the nested structure.
 Add an explicit view so the nested `auth` containers can be explored.
 
 ```diff
+# auth.c4
+     proxy = container 'Nginx' 'Reverse Proxy'
+  }
+}
 + views {
 +   view of auth {
 +     include *

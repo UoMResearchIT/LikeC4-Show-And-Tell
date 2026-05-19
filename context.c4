@@ -1,0 +1,6 @@
+specification {
+  element person
+  element context
+  element container
+  element component
+}

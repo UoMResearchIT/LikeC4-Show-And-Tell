@@ -18,7 +18,8 @@ To view the example diagram in this repo you can run the [documented docker comm
 ### Introduction
 
 Software diagrams are frequently less helpful than the creators would hope. 
-Often muddling abstractions of different levels and presenting both too much detail and too little information at the same time.
+
+Often,abstractions of different levels are muddled and diagrams present both too much detail and too little information at the same time.
 
 ### C4 Model
 

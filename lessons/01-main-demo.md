@@ -93,7 +93,7 @@ This connects the model, but the relationships are still fairly vague.
 
 ## Step 5: Add Labels to the Relationships
 
-Replace the plain links with more descriptive relationships.
+Let's replace the plain links with more descriptive relationships.
 
 ```diff
 # context.c4
@@ -107,15 +107,14 @@ Replace the plain links with more descriptive relationships.
 }
 ```
 
-This makes the diagram more useful to readers who do not already know the system.
-
 ## Step 6: Create `auth.c4`
 
 Let's start to flesh out some of the systems, focusing on the `auth` stack first.
 
 We could continue in one file, but this gets messy quickly. 
 
-![Important] Create a second file called `auth.c4` and extend the `auth` element there.
+> ![IMPORTANT] 
+> Create a file called `auth.c4`
 
 ```diff
 # auth.c4
@@ -126,7 +125,7 @@ We could continue in one file, but this gets messy quickly.
 + }
 ```
 
-You will notice that nothing has changed yet, this is because we have not yet created a view.
+You will notice that nothing has changed yet, this is because we have not told LikeC4 to make this bit of the model into a diagram. We need to create a view.
 
 ## Step 7: Add a View for `auth`
 
@@ -148,7 +147,7 @@ Add an explicit view so the nested `auth` containers can be explored.
 + }
 ```
 
-The change you can see is fairly subtle, you can now use the magnifying glass to navigate into `auth` and see the new `proxy` container. 
+The change you can see is fairly subtle! You should now see a magnifying glass which let's you navigate into `auth` and see the new `proxy` container. 
 
 This is a powerful feature of LikeC4, you can create as many views as you like across multiple files, and the viewer will stitch them together into a single navigable diagram. 
 
@@ -239,7 +238,7 @@ Return to `context.c4` and make the top-level element types easier to read visua
 
 ```diff
 - element.container
-+ element.container { style { color green } }
++ element.container { style { color muted } }
 ```
 
 The exact colours can be changed later. 

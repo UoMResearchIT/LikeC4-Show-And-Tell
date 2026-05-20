@@ -65,7 +65,7 @@ Now extend the request into the application itself.
 
 ```diff
 +
-+ // SPUC
++ // SPUC request
 + auth.proxy -> spuc.SPUCSVi
 +            -> spuc.SPUC
 ```
@@ -77,10 +77,11 @@ This shows the request leaving the authentication system and entering the applic
 Finish the dynamic view by showing the response path back through the system to the user.
 
 ```diff
-+     -> spuc.SPUCSVi 'Returns query results'
-+     -> spuc.SPUC 'Displays results'
-+     -> auth.proxy 'Passes traffic'
-+     -> user 'Views results'
+// SPUC return
++ spuc.SPUC -> spuc.SPUCSVi 'Returns query results'
++           -> spuc.SPUC 'Displays results'
++           -> auth.proxy 'Passes traffic'
++           -> user 'Views results'
 ```
 
 The exact wording of these labels can be refined later. For now, the key point is that the dynamic view can show a sequence of actions rather than just static relationships.

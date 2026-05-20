@@ -1,0 +1,27 @@
+model {
+  extend auth {
+    proxy = container {
+      title 'Nginx'
+      description 'Reverse Proxy'
+      icon tech:nginx
+    }
+    
+    ldap = container 'LDAP' 'Authentication Provider'
+    
+    user_db = container {
+      title 'User Database'
+      style {
+        shape storage
+      }
+    }
+
+    proxy -> ldap 'Request user verification'
+    ldap -> user_db 'Query user database'
+  }
+}
+
+views {
+  view of auth {
+    include *
+  }
+}

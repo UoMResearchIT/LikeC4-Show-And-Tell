@@ -1,0 +1,24 @@
+views {
+  dynamic view flow {
+    user -> auth.proxy
+
+    // Authentication
+    auth.proxy -> auth.ldap
+               -> auth.user_db
+               -> auth.ldap 'Return results of query'
+               -> auth.proxy 'Approves / Rejects user'
+
+    // SPUC request
+    auth.proxy -> spuc.SPUCSVi
+               -> spuc.SPUC
+
+    // SPUC return
+    spuc.SPUC -> spuc.SPUCSVi 'Return query results'
+              -> spuc.SPUC 'Displays results'
+              -> auth.proxy 'Passes traffic'
+              -> user 'Views results'
+
+    include auth, spuc
+      
+  }
+}

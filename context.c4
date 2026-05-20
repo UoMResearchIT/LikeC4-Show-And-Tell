@@ -1,7 +1,12 @@
 specification {
-  element person
+  element person {
+    style {
+      shape person
+      color red
+    }
+  }
   element context
-  element container
+  element container { style { color muted } }
   element component
 }
 
@@ -10,6 +15,6 @@ model {
   spuc = context 'SPUC' 'Space Purple Unicorn Counter'
   auth = context 'Authentication' 'Enterprise authentication layer'
 
-  user -> auth
-  auth -> spuc
+  user -> auth.proxy 'Requests web UI'
+  auth.proxy -> spuc.SPUCSVi 'Forwards web UI request'
 }

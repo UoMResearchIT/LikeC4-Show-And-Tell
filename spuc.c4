@@ -1,0 +1,14 @@
+model {
+  extend spuc {
+    container SPUCSVi 'SUPCSVi' 'The SPUC Super Visusaliser'
+    container SPUC 'SPUC' 'SPUC Backend'
+
+    SPUCSVi -> SPUC 'API calls'
+  }
+}
+
+views {
+  view of spuc {
+    include *
+  }
+}

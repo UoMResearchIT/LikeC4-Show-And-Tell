@@ -1,0 +1,24 @@
+specification {
+  deploymentNode environment
+  deploymentNode zone
+}
+
+deployment {
+  environment deploy {
+    zone uomcampus {
+      zone F5 {
+        instanceOf auth
+      }
+      zone RVM {
+        instanceOf spuc
+      }
+    }
+  }
+}
+
+views {
+  deployment view deploy {
+    title 'Deployment View'
+    include deploy.**
+  }
+}

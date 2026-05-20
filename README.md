@@ -3,6 +3,18 @@
 A very short Carpentries-style lesson introducing LikeC4 through a worked demo. 
 With extensions to show a data flow view, and a deployment view.
 
+## Repo structure
+
+There are two significant parts to this repo:
+* example LikeC4 files for reference 
+* a course describing how to create the reference files from the ground up
+
+## Examples
+
+To view the example diagram in this repo you can run the [documented docker command](https://likec4.dev/tooling/docker/#start-local-web-server) or [other tools](https://likec4.dev/tooling/editors/) in the repo root.
+
+## Course
+
 ### Introduction
 
 Software diagrams are frequently less helpful than the creators would hope. 

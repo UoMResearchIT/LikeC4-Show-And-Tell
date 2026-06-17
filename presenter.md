@@ -32,6 +32,8 @@ These notes are intended for use by the presenter, they are not part of the cour
 
 * a code based approach (Domain Specific Language) for drawing C4 diagrams
 * pretty and useful web based viewer
+* versionable
+* quick to produce
 
 > ![CAUTION] 
 > Head to example diagram
